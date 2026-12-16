@@ -308,3 +308,55 @@ h2{font-size:clamp(34px,4.4vw,56px)}h3{font-size:22px;line-height:1.2;letter-spa
 .inc{grid-template-columns:minmax(0,1fr)}
 .sheet3{min-height:0}
 }
+
+/* ===== Functies (/functies en de vijf pagina's eronder) en Nieuw (/nieuw) =====
+   De schermen in /assets/nieuw/schermen/v2/ zijn 780 bij 1592, dus iets korter dan
+   de oudere van 390 bij 844. .tel houdt daarom de verhouding van het bestand zelf aan. */
+.tel{display:block;width:min(300px,100%);height:auto;border-radius:34px;border:6px solid var(--ink);background:var(--paper);box-shadow:0 26px 54px rgba(14,16,20,.2)}
+.k .tel{border-color:var(--line-d)}
+.tels{display:flex;justify-content:center}
+.hd.fn .w{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:64px;align-items:center;padding-block:72px 80px}
+.hd.fn h1{font-size:clamp(38px,5.2vw,72px)}.hd.fn .tel{justify-self:center}.hd.fn .pitch{align-items:flex-start}
+.terug{text-decoration:none;padding:8px 0}.terug:hover{text-decoration:underline;text-underline-offset:4px}
+.duo.flip>:first-child{order:2}
+.kopje{display:flex;flex-direction:column;gap:16px;max-width:820px;margin-bottom:12px}
+.caps+.caps{margin-top:14px}
+.uitleg{display:flex;flex-direction:column;gap:20px}.uitleg p{font-size:20px;line-height:1.5;max-width:34em}
+.uitleg a,.fn-lijst .note a,.log .note a{color:inherit;text-decoration:underline;text-decoration-color:var(--saf);text-underline-offset:3px}
+.sec.k .uitleg p{color:var(--soft-d)}
+.twin>.rv h2{font-size:clamp(32px,3.4vw,44px)}
+.naast{display:flex;flex-direction:column;gap:12px}.naast .cell p{font-size:18px;line-height:1.45;font-weight:400;letter-spacing:0}
+.was{box-shadow:inset 0 0 0 1px var(--line)}.was p{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--mute)}
+.bouw{min-height:0}.bouw li{padding:12px 0;border-top:1px solid var(--bone);font-size:16px}
+.vier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.meer ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:26px}
+.meer li a{display:flex;flex-direction:column;gap:8px;height:100%;padding-top:18px;border-top:1px solid var(--mute);text-decoration:none}
+.meer b{font-size:21px;letter-spacing:-.02em;font-weight:600;line-height:1.2}.meer li span{font-size:15.5px;line-height:1.5;color:var(--mute)}
+.meer em,.kaarten em,.log li a{font-style:normal;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500}.meer em{margin-top:auto;padding-top:8px}
+.meer .ic,.kaarten .ic,.log .ic{width:18px;height:18px;transition:transform .2s}.meer a:hover .ic,.kaarten a:hover .ic,.log a:hover .ic{transform:translateX(4px)}
+.weg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fn-lijst .w,.log .w{padding-top:0}
+.kaarten{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.kaarten li{grid-column:span 2}.kaarten li:nth-child(-n+2){grid-column:span 3}
+.kaarten a{display:flex;flex-direction:column;gap:10px;height:480px;padding:28px 28px 0;border-radius:18px;background:var(--bone);overflow:hidden;text-decoration:none}
+.kaarten .mono{color:var(--saf-t)}.kaarten b{font-size:26px;line-height:1.12;letter-spacing:-.025em;font-weight:600}.kaarten span:not(.mono){font-size:16px;color:var(--mute)}
+.kaarten .tel{margin:18px auto 0;width:min(270px,100%);flex-shrink:0}
+.log ol{border-bottom:1px solid var(--line);margin-bottom:28px}
+.log li{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding:34px 0;border-top:1px solid var(--line);scroll-margin-top:72px}
+.log time{color:var(--saf-t);padding-top:8px}.log li>div{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:660px}
+.log h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.025em}.log p{color:var(--mute)}
+.log li a{min-height:44px;text-decoration:underline;text-decoration-color:var(--saf);text-underline-offset:4px}
+/* Een scherm van 780 bij 1592 in een vak van 390 bij 844: heel in beeld, niet afgesneden */
+.shot img.heel,.scr img.heel{object-fit:contain}
+/* Home en Zo werkt het: de rustige rij met links naar de functies */
+.naar-fn{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;padding-top:24px;border-top:1px solid var(--line);font-size:17px}
+.fn-rij .w{padding-block:0 72px}
+.naar-fn b{font-weight:600}.naar-fn a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--saf);text-underline-offset:4px}
+@media(max-width:900px){
+.hd.fn .w{grid-template-columns:minmax(0,1fr);gap:44px;padding-block:48px 64px}
+.duo.flip>:first-child{order:0}
+.vier,.meer ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kaarten li,.kaarten li:nth-child(-n+2){grid-column:1/-1}.kaarten a{height:440px;padding:24px 22px 0}
+.log li{grid-template-columns:minmax(0,1fr);gap:6px;padding:26px 0}
+}
+@media(max-width:520px){.vier,.meer ul{grid-template-columns:minmax(0,1fr)}.meer ul{gap:22px}.hd.fn .tel,.tels .tel{width:min(270px,100%)}}
