@@ -64,6 +64,25 @@ if('IntersectionObserver' in window){
   $$('.vid video').forEach(function(v){vo.observe(v)});
 }
 
+// Functiepagina's: de nieuwste items van /nieuw. Die pagina is de enige bron. Lukt het
+// ophalen niet, dan blijven de kop en de link naar /nieuw gewoon staan.
+var nieuws=$('[data-nieuws]');
+if(nieuws&&window.fetch&&window.DOMParser){
+  var haalNieuws=function(){fetch('/nieuw').then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(html){
+    var bron=new DOMParser().parseFromString(html,'text/html'),ol=document.createElement('ol');
+    $$('.log ol>li',bron).slice(0,+nieuws.getAttribute('data-nieuws')).forEach(function(item){
+      var tijd=item.querySelector('time'),kop=item.querySelector('h2'),tekst=item.querySelector('p'),link=item.querySelector('a');
+      if(!tijd||!kop||!tekst)return;
+      var li=document.createElement('li'),h=document.createElement('h3');
+      h.textContent=kop.textContent;
+      li.appendChild(document.importNode(tijd,true));li.appendChild(h);li.appendChild(document.importNode(tekst,true));
+      // Een link naar de pagina waar je al bent, laten we weg.
+      if(link&&link.getAttribute('href').split('#')[0]!==location.pathname.replace(/\.html$/,''))li.appendChild(document.importNode(link,true));
+      ol.appendChild(li)});
+    if(ol.children.length)nieuws.appendChild(ol)}).catch(function(){})};
+  if('IntersectionObserver' in window){var no=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){no.disconnect();haalNieuws()}},{rootMargin:'1200px 0px'});no.observe(nieuws.parentNode)}else haalNieuws();
+}
+
 // Home: stappen en de telefoon die meescrollt
 var steps=$$('.steps li'),scr=$$('.scr');
 if(steps.length&&scr.length&&'IntersectionObserver' in window){
