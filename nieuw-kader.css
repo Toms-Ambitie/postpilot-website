@@ -33,8 +33,10 @@ main[tabindex="-1"]:focus{outline:none}
 .kop-nav{display:flex;gap:30px;font-size:15px;font-weight:500}
 .kop-nav a{color:#D5D2CA;position:relative;padding:10px 0}
 .kop-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:2px;background:#E8A640;transition:right .22s}
-.kop-nav a:hover::after,.kop-nav a[aria-current="page"]::after{right:0}
-.kop-nav a[aria-current="page"]{color:#F7F4ED}
+/* aria-current="page" op de pagina zelf, "true" op de pagina's eronder (/functies/...) */
+.kop-nav a:hover::after,.kop-nav a[aria-current]::after{right:0}
+.kop-nav a[aria-current]{color:#F7F4ED}
+.kop-mm>div a[aria-current]{box-shadow:inset 3px 0 0 #E8A640}
 .kop-acts{display:flex;align-items:center;gap:18px;font-size:15px;font-weight:500}
 .kop-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:8px;background:#E8A640;color:#0E1014!important;font:600 15px/1 'Geist',system-ui,sans-serif;white-space:nowrap;transition:background .15s}
 .kop-btn:hover{background:#F0B254}
