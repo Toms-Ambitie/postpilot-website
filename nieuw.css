@@ -339,7 +339,7 @@ h2{font-size:clamp(34px,4.4vw,56px)}h3{font-size:22px;line-height:1.2;letter-spa
 .kaarten{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-bottom:32px}
 .kaarten li{grid-column:span 2}.kaarten li:nth-child(-n+2){grid-column:span 3}
 .kaarten a{display:flex;flex-direction:column;gap:10px;height:480px;padding:28px 28px 0;border-radius:18px;background:var(--bone);overflow:hidden;text-decoration:none}
-.kaarten .mono{color:var(--saf-t)}.kaarten b{font-size:26px;line-height:1.12;letter-spacing:-.025em;font-weight:600}.kaarten span:not(.mono){font-size:16px;color:var(--mute)}
+.kaarten .mono{color:var(--saf-t)}.kaarten h3{font-size:26px;line-height:1.12;letter-spacing:-.025em;font-weight:600}.kaarten span:not(.mono){font-size:16px;color:var(--mute)}
 .kaarten .tel{margin:18px auto 0;width:min(270px,100%);flex-shrink:0}
 .log ol{border-bottom:1px solid var(--line);margin-bottom:28px}
 .log li{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;padding:34px 0;border-top:1px solid var(--line);scroll-margin-top:72px}
@@ -348,7 +348,10 @@ h2{font-size:clamp(34px,4.4vw,56px)}h3{font-size:22px;line-height:1.2;letter-spa
 .log li a{min-height:44px;text-decoration:underline;text-decoration-color:var(--saf);text-underline-offset:4px}
 /* Een scherm van 780 bij 1592 in een vak van 390 bij 844: heel in beeld, niet afgesneden */
 .shot img.heel,.scr img.heel{object-fit:contain}
-/* Home en Zo werkt het: de rustige rij met links naar de functies */
+/* Home: dezelfde kaarten, kleiner. Op een smal scherm staat het hele scherm klein naast de tekst. */
+.fn-thuis .w{padding-top:56px}.fn-thuis .kopje{margin-bottom:36px}
+.kaarten.klein a{height:430px}.kaarten.klein .tel{width:min(220px,100%);border-width:5px;border-radius:28px}
+/* Zo werkt het: de rustige rij met links naar de functies */
 .naar-fn{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;padding-top:24px;border-top:1px solid var(--line);font-size:17px}
 .fn-rij .w{padding-block:0 72px}
 .naar-fn b{font-weight:600}.naar-fn a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--saf);text-underline-offset:4px}
@@ -357,6 +360,8 @@ h2{font-size:clamp(34px,4.4vw,56px)}h3{font-size:22px;line-height:1.2;letter-spa
 .duo.flip>:first-child{order:0}
 .vier,.meer ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 .kaarten li,.kaarten li:nth-child(-n+2){grid-column:1/-1}.kaarten a{height:440px;padding:24px 22px 0}
+.kaarten.klein a{position:relative;height:auto;min-height:252px;padding:24px 142px 24px 22px}.kaarten.klein h3{font-size:22px}.kaarten.klein em{margin-top:auto}
+.kaarten.klein .tel{position:absolute;right:20px;top:24px;width:104px;margin:0;border-width:4px;border-radius:16px}
 .log li{grid-template-columns:minmax(0,1fr);gap:6px;padding:26px 0}
 }
 @media(max-width:520px){.vier,.meer ul{grid-template-columns:minmax(0,1fr)}.meer ul{gap:22px}.hd.fn .tel,.tels .tel{width:min(270px,100%)}}
